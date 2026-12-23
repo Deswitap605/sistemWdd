@@ -1,0 +1,21 @@
+services:
+  wddstory:
+    build: .
+    image: wddstory-booking:latest
+    container_name: wddstory-app
+    ports:
+      - "5000:5000"
+    env_file:
+      - .env
+    environment:
+      - DATA_DIR=/app/data
+    volumes:
+      - wddstory_data:/app/data
+    restart: unless-stopped
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+
+volumes:
+  wddstory_data:
